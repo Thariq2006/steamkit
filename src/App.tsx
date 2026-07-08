@@ -1,0 +1,42 @@
+import { Toaster } from "@/components/ui/toaster";
+import { Toaster as Sonner } from "@/components/ui/sonner";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { CartProvider } from "@/context/CartContext";
+import NanoNavbar from "@/components/NanoNavbar";
+import NanoFooter from "@/components/NanoFooter";
+import NanoBot from "@/components/NanoBot";
+import CartDrawer from "@/components/CartDrawer";
+import NanoSparkHomePage from "@/pages/NanoSparkHomePage";
+import AdminPage from "@/pages/AdminPage";
+
+const queryClient = new QueryClient();
+
+const App = () => (
+  <QueryClientProvider client={queryClient}>
+    <TooltipProvider>
+      <Toaster />
+      <Sonner />
+      <CartProvider>
+        <BrowserRouter>
+          <div className="flex min-h-screen flex-col bg-black-deep">
+            <NanoNavbar />
+            <main className="flex-1">
+              <Routes>
+                <Route path="/" element={<NanoSparkHomePage />} />
+                <Route path="/admin" element={<AdminPage />} />
+                <Route path="*" element={<NanoSparkHomePage />} />
+              </Routes>
+            </main>
+            <NanoFooter />
+            <CartDrawer />
+            <NanoBot />
+          </div>
+        </BrowserRouter>
+      </CartProvider>
+    </TooltipProvider>
+  </QueryClientProvider>
+);
+
+export default App;
